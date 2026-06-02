@@ -1,0 +1,12 @@
+services:
+  redis:
+    image: redis
+  web:
+    restart: on-failure
+    build: ./azure-vote/
+    ports: 
+      - "80:80"
+    environment:
+      - REDIS=redis
+    depends_on:
+      - redis

@@ -1,0 +1,14 @@
+- name: Install deps and copy source code
+  hosts: default
+  gather_facts: false
+
+  tasks:
+    - name: "Copy source code to container"
+      ansible.builtin.copy:
+        src: "./azure-vote"
+        dest: "/app"
+        mode: "550"
+    - name: install pip_packages
+      pip:
+        name:
+
